@@ -1,0 +1,268 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--black);
+}
+
+.sidebar {
+  width: 220px;
+  min-width: 220px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+  box-shadow: 8px 0 40px rgba(0,0,0,0.6);
+  border-radius: 0 12px 12px 0;
+  animation: fadeInLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+  background: linear-gradient(180deg, rgba(52,255,208,0.02), transparent);
+  animation: slideIn 0.6s ease-out 0.2s both;
+}
+
+.brand-icon {
+  font-size: 28px;
+  filter: grayscale(0) drop-shadow(0 0 10px rgba(52,255,208,0.25));
+  animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.4s both;
+}
+
+.brand-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(52,255,208,0.08);
+  animation: glow 2s ease-in-out infinite 0.6s both;
+}
+
+.brand-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  letter-spacing: 0.05em;
+  animation: fadeInUp 0.5s ease-out 0.8s both;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 28px 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  animation: slideIn 0.6s ease-out 0.3s both;
+}
+
+.nav-section-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--text-muted);
+  padding: 0 24px 16px;
+  font-weight: 700;
+  animation: fadeInUp 0.4s ease-out 0.5s both;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 24px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  border-left: 3px solid transparent;
+  margin: 0 8px;
+  border-radius: 0 6px 6px 0;
+  animation: slideIn 0.4s ease-out calc(0.6s + var(--item-index, 0) * 0.1s) both;
+}
+
+.nav-item:hover {
+  color: var(--accent);
+  background: rgba(52,255,208,0.06);
+  transform: translateX(6px) scale(1.02);
+  box-shadow: inset -4px 0 12px rgba(52,255,208,0.06);
+}
+
+.nav-item.active {
+  color: var(--accent);
+  background: rgba(52,255,208,0.10);
+  border-left-color: var(--accent);
+  box-shadow: inset -4px 0 12px rgba(52,255,208,0.12);
+  font-weight: 700;
+  transform: translateX(4px);
+}
+
+.nav-icon {
+  font-size: 16px;
+  opacity: 0.8;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) calc(0.8s + var(--item-index, 0) * 0.1s) both;
+}
+
+.nav-item:hover .nav-icon {
+  opacity: 1;
+  transform: scale(1.2) rotate(5deg);
+}
+
+.nav-item.active .nav-icon {
+  opacity: 1;
+  text-shadow: 0 0 8px rgba(52,255,208,0.3);
+  transform: scale(1.1);
+}
+
+.sidebar-footer {
+  padding: 20px 24px;
+  border-top: 1px solid var(--border);
+  background: rgba(52,255,208,0.02);
+}
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse-accent 2s ease-in-out infinite;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(52,255,208,0.45);
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  min-width: 0;
+  background: linear-gradient(135deg, var(--black) 0%, var(--surface) 100%);
+  animation: fadeIn 0.6s ease-out 0.1s both;
+}
+
+.content-inner {
+  padding: 48px;
+  max-width: 1200px;
+  animation: fadeInUp 0.6s ease-out 0.3s both;
+  min-height: 100%;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out both;
+}
+
+.modal {
+  background: var(--surface2);
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  padding: 32px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(52,255,208,0.08);
+  animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) both;
+  position: relative;
+  overflow: hidden;
+}
+
+.modal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: slideIn 0.6s ease-out forwards;
+}
+
+.modal h3, .modal-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  animation: slideIn 0.4s ease-out 0.2s both;
+}
+
+.modal input, .modal select {
+  margin-bottom: 14px;
+  border-radius: 4px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fadeInUp 0.4s ease-out calc(0.3s + 0.1s) both;
+}
+
+.modal button {
+  margin-top: 16px;
+  margin-right: 8px;
+}
+
+/* Card Styles */
+.card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 24px;
+  margin-bottom: 16px;
+  transition: all 0.25s ease;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 20px rgba(52,255,208,0.06);
+  transform: translateY(-2px);
+}
+
+/* Gap utilities */
+.gap-16 { display: flex; flex-direction: column; gap: 16px; }
+.gap-12 { display: flex; flex-direction: column; gap: 12px; }
+
+@media (max-width: 768px) {
+  .layout { flex-direction: column; }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    border-right: none;
+    border-bottom: 2px solid var(--accent);
+  }
+  .sidebar-nav { flex-direction: row; padding: 16px 0; overflow-x: auto; }
+  .nav-section-label { display: none; }
+  .nav-item { margin: 0 8px; }
+  .sidebar-footer { display: none; }
+  .content-inner { padding: 24px; }
+  .modal { max-width: 95%; }
+}
